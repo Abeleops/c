@@ -150,8 +150,8 @@ class BankingApp(QMainWindow):
             years -= 1
         return years
 
-    def create_account(self, name, birthday, contact, address, account_type, initial_deposit, pin):
-        if name == "" or contact == "" or address == "" or pin == "":
+    def create_account(self, name, birthday, contact, address, account_type, initial_deposit, pin, gender):
+        if name == "" or contact == "" or address == "" or pin == "" or gender == "":
             self.show_message("Sign Up", "Please complete all fields.", QMessageBox.Warning)
             return
 
