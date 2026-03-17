@@ -55,6 +55,9 @@ class SignupPage(QWidget):
         self.pin_input.setPlaceholderText("6-digit PIN")
         self.pin_input.setMaxLength(6)
         self.pin_input.setEchoMode(QLineEdit.Password)
+        
+        self.gender_input = QComboBox()
+        self.gender_input.addItems(["M", "F", "Other"])
 
         form.addRow("Name", self.name_input)
         form.addRow("Date of Birth", self.birth_input)
@@ -63,6 +66,7 @@ class SignupPage(QWidget):
         form.addRow("Account Type", self.account_type_input)
         form.addRow("Initial Deposit", self.initial_input)
         form.addRow("PIN", self.pin_input)
+        form.addRow("Gender", self.gender_input)
 
         button_row = QHBoxLayout()
 
@@ -94,6 +98,7 @@ class SignupPage(QWidget):
             self.account_type_input.currentText(),
             float(self.initial_input.value()),
             self.pin_input.text().strip(),
+            self.gender_input.currentText()
         )
 
     def clear_fields(self):
